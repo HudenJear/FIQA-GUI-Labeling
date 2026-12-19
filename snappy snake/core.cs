@@ -34,10 +34,10 @@ namespace snappy_snake
             this.paintgraph = paintg;
             this.gamelevel = lev;
             this.snakeblock = new List<Snake>();
-            this.snakeblock.Insert(0, new Snake(Color.AliceBlue, this.nsize, new Point(this.blockwidth / 2, this.blockheight / 2)));//在中心生成一个蛇
+            this.snakeblock.Insert(0, new Snake(Color.AliceBlue, this.nsize, new Point(this.blockwidth / 2, this.blockheight / 2)));// Spawn a snake in the center
             this.snakeblock.Insert(0, new Snake(Color.AliceBlue, this.nsize, new Point(this.blockwidth / 2 - 1, this.blockheight / 2)));
             this.snakedirection = Direction.Right;
-        }//初始化整个画面
+        }// Initialize the whole screen
 
         public void gamestart()
         {
@@ -47,13 +47,13 @@ namespace snappy_snake
             refresh.AutoReset = true;
             refresh.Start();
 
-        }//计时器和初代食物
+        }// Timer and initial food
 
         private void OnBlockTimedEvent(object source,ElapsedEventArgs e)
         {
             this.move();
 
-            if (this.checkgameover())//时间开始时检查游戏结束
+            if (this.checkgameover())// Check for game over on each tick
             {
                 this.refresh.Stop();
                 this.refresh.Dispose();
@@ -74,7 +74,7 @@ namespace snappy_snake
                 this.gameover = true;
                 return true;
 
-            }//检查撞墙
+            }// Check for wall collision
 
             for(int i = 2; i < this.snakeblock.Count(); i++)
             {
@@ -84,7 +84,7 @@ namespace snappy_snake
                     this.gameover = true;
                     return true;
                 }
-            }//检查装自己
+            }// Check for self collision
 
             this.gameover = false;
             return false;
@@ -111,12 +111,12 @@ namespace snappy_snake
                     newpoint = new Point(head.GetPoint.X + 1, head.GetPoint.Y);
                     break;
             }
-            Snake newhead = new Snake(Color.AliceBlue, this.nsize, newpoint);//找准方向生成一个头部
+            Snake newhead = new Snake(Color.AliceBlue, this.nsize, newpoint);// Create a new head in the current direction
 
             if (newpoint != food.GetPoint)
             {
                 this.snakeblock.RemoveAt(this.snakeblock.Count() - 1);
-                //不是食物就删去尾巴，是食物就新建一个食物
+                // If not food, remove the tail; if food, create new food
             }
             else
             {
@@ -144,7 +144,7 @@ namespace snappy_snake
                     {
                         redo = true;
                     }
-                    //检查冲突
+                    // Check for collisions
                 }
                 if (redo == false)
                 {
@@ -152,7 +152,7 @@ namespace snappy_snake
                     return foodblock;
                 }
             }
-        }//创建了新的食物
+        }// Create new food
 
         public void UpdateGraph()
         {
@@ -186,7 +186,7 @@ namespace snappy_snake
 
 
 
-        public enum Direction //这是一个枚举
+        public enum Direction // This is an enum
         {
             Left,
             Right,

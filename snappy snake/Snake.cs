@@ -42,7 +42,7 @@ namespace snappy_snake
                 }
                 catch
                 {
-                    MessageBox.Show("出错！", "Snake Tips", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Error!", "Snake Tips", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
 
             }

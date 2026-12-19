@@ -9,7 +9,7 @@ namespace FundusScore
 {
     class CsvOperator
     {
-        public static void SaveCSV(DataTable dt, string fullPath)//table数据写入csv
+        public static void SaveCSV(DataTable dt, string fullPath)// Write DataTable data to csv
         {
             System.IO.FileInfo fi = new System.IO.FileInfo(fullPath);
             if (!fi.Directory.Exists)
@@ -21,7 +21,7 @@ namespace FundusScore
             System.IO.StreamWriter sw = new System.IO.StreamWriter(fs, System.Text.Encoding.UTF8);
             string data = "";
 
-            for (int i = 0; i < dt.Columns.Count; i++)//写入列名
+            for (int i = 0; i < dt.Columns.Count; i++)// Write column names
             {
                 data += dt.Columns[i].ColumnName.ToString();
                 if (i < dt.Columns.Count - 1)
@@ -31,15 +31,15 @@ namespace FundusScore
             }
             sw.WriteLine(data);
 
-            for (int i = 0; i < dt.Rows.Count; i++) //写入各行数据
+            for (int i = 0; i < dt.Rows.Count; i++) // Write each row
             {
                 data = "";
                 for (int j = 0; j < dt.Columns.Count; j++)
                 {
                     string str = dt.Rows[i][j].ToString();
-                    str = str.Replace("\"", "\"\"");//替换英文冒号 英文冒号需要换成两个冒号
+                    str = str.Replace("\"", "\"\"");// Escape double quotes by doubling them
                     if (str.Contains(',') || str.Contains('"')
-                        || str.Contains('\r') || str.Contains('\n')) //含逗号 冒号 换行符的需要放到引号中
+                        || str.Contains('\r') || str.Contains('\n')) // Fields containing commas, quotes or newlines must be wrapped in quotes
                     {
                         str = string.Format("\"{0}\"", str);
                     }
@@ -55,7 +55,7 @@ namespace FundusScore
             sw.Close();
             fs.Close();
         }
-        public static DataTable OpenCSV(string filePath)//从csv读取数据返回table
+        public static DataTable OpenCSV(string filePath)// Read csv data and return a DataTable
         {
             System.Text.Encoding encoding = GetType(filePath); //Encoding.ASCII;//
             DataTable dt = new DataTable();
@@ -64,16 +64,16 @@ namespace FundusScore
 
             System.IO.StreamReader sr = new System.IO.StreamReader(fs, encoding);
 
-            //记录每次读取的一行记录
+            // Holds each line read
             string strLine = "";
-            //记录每行记录中的各字段内容
+            // Holds the fields of each line
             string[] aryLine = null;
             string[] tableHead = null;
-            //标示列数
+            // Column count
             int columnCount = 0;
-            //标示是否是读取的第一行
+            // Whether this is the first line read
             bool IsFirst = true;
-            //逐行读取CSV中的数据
+            // Read the CSV line by line
             while ((strLine = sr.ReadLine()) != null)
             {
                 if (IsFirst == true)
@@ -81,7 +81,7 @@ namespace FundusScore
                     tableHead = strLine.Split(',');
                     IsFirst = false;
                     columnCount = tableHead.Length;
-                    //创建列
+                    // Create columns
                     for (int i = 0; i < columnCount; i++)
                     {
                         DataColumn dc = new DataColumn(tableHead[i]);
@@ -108,9 +108,9 @@ namespace FundusScore
             fs.Close();
             return dt;
         }
-        /// 给定文件的路径，读取文件的二进制数据，判断文件的编码类型
-        /// <param name="FILE_NAME">文件路径</param>
-        /// <returns>文件的编码类型</returns>
+        /// Given a file path, read the file's binary data and determine its encoding
+        /// <param name="FILE_NAME">File path</param>
+        /// <returns>The file's encoding</returns>
 
         public static System.Text.Encoding GetType(string FILE_NAME)
         {
@@ -121,14 +121,14 @@ namespace FundusScore
             return r;
         }
 
-        /// 通过给定的文件流，判断文件的编码类型
-        /// <param name="fs">文件流</param>
-        /// <returns>文件的编码类型</returns>
+        /// Determine the encoding from the given file stream
+        /// <param name="fs">File stream</param>
+        /// <returns>The file's encoding</returns>
         public static System.Text.Encoding GetType(System.IO.FileStream fs)
         {
             byte[] Unicode = new byte[] { 0xFF, 0xFE, 0x41 };
             byte[] UnicodeBIG = new byte[] { 0xFE, 0xFF, 0x00 };
-            byte[] UTF8 = new byte[] { 0xEF, 0xBB, 0xBF }; //带BOM
+            byte[] UTF8 = new byte[] { 0xEF, 0xBB, 0xBF }; // With BOM
             System.Text.Encoding reVal = System.Text.Encoding.Default;
 
             System.IO.BinaryReader r = new System.IO.BinaryReader(fs, System.Text.Encoding.Default);
@@ -151,13 +151,13 @@ namespace FundusScore
             return reVal;
         }
 
-        /// 判断是否是不带 BOM 的 UTF8 格式
+        /// Determine whether the data is UTF8 without a BOM
         /// <param name="data"></param>
         /// <returns></returns>
         private static bool IsUTF8Bytes(byte[] data)
         {
-            int charByteCounter = 1;  //计算当前正分析的字符应还有的字节数
-            byte curByte; //当前分析的字节.
+            int charByteCounter = 1;  // Bytes remaining for the character currently being analyzed
+            byte curByte; // Byte currently being analyzed.
             for (int i = 0; i < data.Length; i++)
             {
                 curByte = data[i];
@@ -165,12 +165,12 @@ namespace FundusScore
                 {
                     if (curByte >= 0x80)
                     {
-                        //判断当前
+                        // Check the current byte
                         while (((curByte <<= 1) & 0x80) != 0)
                         {
                             charByteCounter++;
                         }
-                        //标记位首位若为非0 则至少以2个1开始 如:110XXXXX...........1111110X　
+                        // If the high bit is non-zero, it must start with at least two 1s, e.g. 110XXXXX...........1111110X　
                         if (charByteCounter == 1 || charByteCounter > 6)
                         {
                             return false;
@@ -179,7 +179,7 @@ namespace FundusScore
                 }
                 else
                 {
-                    //若是UTF-8 此时第一位必须为1
+                    // For UTF-8 the first bit must be 1 here
                     if ((curByte & 0xC0) != 0x80)
                     {
                         return false;
@@ -189,7 +189,7 @@ namespace FundusScore
             }
             if (charByteCounter > 1)
             {
-                throw new Exception("非预期的byte格式");
+                throw new Exception("Unexpected byte format");
             }
             return true;
         }

@@ -31,7 +31,7 @@ namespace FundusScore
         {
             InitializeComponent();
             //initialize the datatable
-            // 寻找所谓参考的数据
+            // Look for the reference data
             if (File.Exists(work_space + "refs\\score_list_ref.csv")){
                 try
                 {
@@ -44,7 +44,7 @@ namespace FundusScore
             }
             else
             {
-                MessageBox.Show("没有找到参照图片，将在没有参照的情况下继续. no referrence image found!");
+                MessageBox.Show("No reference images found. Continuing without references.");
                 this.Width = 850;
                 
             }
@@ -61,12 +61,12 @@ namespace FundusScore
             }
             else
             {
-                MessageBox.Show("没有找到参照分数，将在没有参照的情况下继续. no referrence image found!");
+                MessageBox.Show("No reference scores found. Continuing without references.");
                 this.Width = 850;
 
             }
 
-            var last_row1 = refers.AsEnumerable().Last<DataRow>()[0]; // 读取最大行数
+            var last_row1 = refers.AsEnumerable().Last<DataRow>()[0]; // Read the max row count
             try
             {
                 int max_inde = int.Parse(last_row1.ToString());
@@ -78,10 +78,10 @@ namespace FundusScore
                 this.sshinfo.Text = (ex.Message);
             }
 
-            // 寻找需要评分的数据
+            // Look for the data to be scored
             FolderBrowserDialog find_path = new FolderBrowserDialog();
             find_path.SelectedPath = work_space;
-             // 检查默认位置是否有数据文件，能找到数据文件则跳过手动寻找
+             // Check the default location for data files; skip the manual search if found
             if (File.Exists(work_space + "data\\score_list_new.csv"))
             {
                 work_space = work_space + "data\\";
@@ -95,8 +95,8 @@ namespace FundusScore
             }
             else
             {
-                find_path.Description = "默认位置没有文件，请手动选择文件所在位置";
-                if (find_path.ShowDialog() == DialogResult.OK) // 没有找到默认文件就手动寻找文件夹位置
+                find_path.Description = "No files in the default location. Please select the folder containing the files.";
+                if (find_path.ShowDialog() == DialogResult.OK) // Default files not found, so let the user pick the folder
                 {
                     work_space = find_path.SelectedPath + "\\";
                     if (File.Exists(work_space + "score_list_new.csv"))
@@ -109,7 +109,7 @@ namespace FundusScore
                     }
                     else
                     {
-                        MessageBox.Show("Opinion Score list does not exsit! 请先生成空白分数表格");
+                        MessageBox.Show("Opinion Score list does not exist! Please create a blank score sheet first.");
                         return;
                     }
                 }
@@ -118,7 +118,7 @@ namespace FundusScore
                     return;
                 }
             }
-            // 关闭寻找的窗口，开始导入csv，进行初始化
+            // Close the folder dialog, import the csv and initialize
             find_path.Dispose();
             try
             {
@@ -128,7 +128,7 @@ namespace FundusScore
             {
                 MessageBox.Show(ex.Message);
             }
-            var last_row = indeks.AsEnumerable().Last<DataRow>()[0]; // 读取最大行数
+            var last_row = indeks.AsEnumerable().Last<DataRow>()[0]; // Read the max row count
             try
             {
                 int max_inde = int.Parse(last_row.ToString());
@@ -180,7 +180,7 @@ namespace FundusScore
             
         }
 
-        private void ShowRefImage() // 因为区域大小变为了560，所有比率调整为了7/8
+        private void ShowRefImage() // The display area is now 560, so the ratio was adjusted to 7/8
         {
             if (this.ref_ind < this.max_ref_ind)
             {
@@ -212,7 +212,7 @@ namespace FundusScore
         }
 
 
-        private void ShowSideImage() //用来更新旁边五个小窗
+        private void ShowSideImage() // Updates the five small side windows
         {
             string img_name = this.refers.Rows[this.ref_ind]["file_name"].ToString();
             string img_score = this.refers.Rows[this.ref_ind]["opinion_score"].ToString();
@@ -225,7 +225,7 @@ namespace FundusScore
                 this.sideBox3.Show();
                 this.sideBox3.Refresh();
             }
-            //更新上方两个（last ref）
+            // Update the top two (last ref)
             if (this.ref_ind > 0)
             {
                 img_name = this.refers.Rows[this.ref_ind -1]["file_name"].ToString();
@@ -273,7 +273,7 @@ namespace FundusScore
                 this.sideBox2.Show();
                 this.sideBox2.Refresh();
             }
-            //更新下方两个（next ref）
+            // Update the bottom two (next ref)
             if (this.ref_ind <this.max_ref_ind-1)
             {
                 img_name = this.refers.Rows[this.ref_ind + 1]["file_name"].ToString();
@@ -357,7 +357,7 @@ namespace FundusScore
             }
 
 
-        }// 更新已经平分的等级，没有则全部uncheck
+        }// Show the already-scored level; uncheck all if none
 
 
 
@@ -368,23 +368,23 @@ namespace FundusScore
 
         private static Bitmap resizeImage(Bitmap imgToResize, float scale)
         {
-            //获取图片size
+            // Get the image size
             int sourceWidth = imgToResize.Width;
             int sourceHeight = imgToResize.Height;
 
             float ratio = 0;
-            //计算宽度的缩放比例,按照picbox的宽度进行计算
+            // Compute the scale ratio from the picbox width
             int target_width = (int)(640*scale);
             ratio = ((float)target_width / (float)sourceWidth);
 
 
-            //期望的高度
+            // Desired height
             int desHeight = (int)(sourceHeight * ratio);
 
             Bitmap b = new Bitmap(imgToResize, target_width, desHeight);
             //Graphics g = Graphics.FromImage(b);
             //g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-            //绘制图像
+            // Draw the image
             //g.DrawImage(imgToResize, 0, 0, target_width, desHeight);
             //g.Dispose();
             return b;
@@ -418,7 +418,7 @@ namespace FundusScore
             }
             else
             {
-                // 如果能找到就更新ind
+                // Update ind if found
                 return target_ind;
             }
         }
@@ -427,13 +427,13 @@ namespace FundusScore
         {
             if (!File.Exists(path))
             {
-                return null;//文件不存在
+                return null;// File does not exist
             }
             FileStream fs = File.OpenRead(path); //OpenRead
             int filelength = 0;
-            filelength = (int)fs.Length; //获得文件长度 
-            Byte[] image = new Byte[filelength]; //建立一个字节数组 
-            fs.Read(image, 0, filelength); //按字节流读取 
+            filelength = (int)fs.Length; // Get the file length 
+            Byte[] image = new Byte[filelength]; // Create a byte array 
+            fs.Read(image, 0, filelength); // Read as a byte stream 
             System.Drawing.Image result = System.Drawing.Image.FromStream(fs);
             fs.Close();
             Bitmap bit = new Bitmap(result);
@@ -454,7 +454,7 @@ namespace FundusScore
             }
         }
 
-        private void button6_Click(object sender, EventArgs e) // 确认评分按钮 
+        private void button6_Click(object sender, EventArgs e) // Confirm score button 
         {
             if (this.textBox2.Text != null)
             {
@@ -465,7 +465,7 @@ namespace FundusScore
                     int score_int = int.Parse(new_score);
                     if (score_int < 0 || score_int > 100)
                     {
-                        MessageBox.Show("请输入0-100之间任意整数");
+                        MessageBox.Show("Please enter an integer between 0 and 100.");
                         return;
                     }
                 }
@@ -489,7 +489,7 @@ namespace FundusScore
                 }
                 else
                 {
-                    MessageBox.Show("请对图片的等级进行评价");
+                    MessageBox.Show("Please select a quality level for the image.");
                     return;
                 }
 
@@ -532,7 +532,7 @@ namespace FundusScore
             this.ind +=1;
             if (this.ind >= max_ind)
             {
-                MessageBox.Show("Out of index. 已经没有下一张图片！！");
+                MessageBox.Show("Out of index. There is no next image!");
                 this.ind-=1;
                 return ;
             }
@@ -548,7 +548,7 @@ namespace FundusScore
             this.ind -= 1;
             if (this.ind <0)
             {
-                MessageBox.Show("Out of index. 已经没有上一张图片！！");
+                MessageBox.Show("Out of index. There is no previous image!");
                 this.ind += 1;
                 return;
             }
@@ -559,7 +559,7 @@ namespace FundusScore
             }
         }
 
-        private void button2_Click(object sender, EventArgs e) //找到下一张没有的照片，这个方法不是很行，但是效率比第一种强一些，尤其是面对数千张照片已经进行到末尾时
+        private void button2_Click(object sender, EventArgs e) // Find the next unscored image. Not a great method, but faster than the first one, especially near the end of thousands of images
         {
             int next_ind = find_img_from(ind); // search form index now
             if (next_ind == -1)
@@ -594,7 +594,7 @@ namespace FundusScore
             Console.WriteLine("flag!");
         }
 
-        private void button7_Click(object sender, EventArgs e)//更新已评分图片数量
+        private void button7_Click(object sender, EventArgs e)// Update the count of scored images
         {
             update_num_rated();
         }
@@ -633,7 +633,7 @@ namespace FundusScore
             this.ref_ind += 1;
             if (this.ref_ind >= max_ref_ind)
             {
-                MessageBox.Show("Out of index.(ref img) 已经没有下一张参考图片！！");
+                MessageBox.Show("Out of index.(ref img) There is no next reference image!");
                 this.ref_ind -= 1;
                 this.ShowRefImage();
                 return;
@@ -650,7 +650,7 @@ namespace FundusScore
             this.ref_ind -= 1;
             if (this.ref_ind < 0)
             {
-                MessageBox.Show("Out of index.(ref img) 已经没有上一张参考图片！！");
+                MessageBox.Show("Out of index.(ref img) There is no previous reference image!");
                 this.ref_ind = 0;
                 this.ShowRefImage();
                 return;
@@ -667,7 +667,7 @@ namespace FundusScore
             this.ref_ind += 10;
             if (this.ref_ind >= max_ref_ind)
             {
-                this.sshinfo.Text = "不足10张图片，将显示最高得分图片";
+                this.sshinfo.Text = "Fewer than 10 images left; showing the highest-scored image";
                 this.ref_ind =max_ref_ind-1;
                 this.ShowRefImage();
 
@@ -685,7 +685,7 @@ namespace FundusScore
             this.ref_ind -= 10;
             if (this.ref_ind <0)
             {
-                this.sshinfo.Text = "不足10张图片，将显示最低得分图片";
+                this.sshinfo.Text = "Fewer than 10 images left; showing the lowest-scored image";
                 this.ref_ind = 0;
                 this.ShowRefImage();
 
@@ -701,16 +701,16 @@ namespace FundusScore
 
         private void help_bt_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("该程序用于辅助眼底图片评分\n\n" +
-                "1.中央4个按钮用于切换用于评分的图片，寻找未评分图片时会计入当前图片\n" +
-                "2.使用名称索引功能请输入完整名称（含数字前0，无后缀），可得到唯一的图片不产生歧义\n" +
-                "3.按下确认评分按钮之后分数会实时保存，并自动寻找下一张未评分的图片\n" +
-                "4.右下角的按钮用于切换用作参考的图片，使用向前向后10张可以快速翻阅\n" +
-                "5.图片分数仅供参考，某些图片可能会存在歧义，如有多张相似图片供参考但分数不唯一，请自行判断\n\n" +
-                "Tips：如果觉得参考图片风格相似但是有分数差异，可以参考如下重要的特征：视杯视盘区，黄斑区，是否过曝或过暗，异常的病理特征");
+            MessageBox.Show("This program assists with scoring fundus images.\n\n" +
+                "1. The 4 center buttons switch the image being scored. Searching for an unscored image includes the current image.\n" +
+                "2. To look up an image by name, enter the full name (with leading zeros, no extension) so it matches exactly one image.\n" +
+                "3. After you press the Confirm Score button, the score is saved immediately and the next unscored image is found automatically.\n" +
+                "4. The bottom-right buttons switch the reference image. Use the back/forward 10 buttons to browse quickly.\n" +
+                "5. Reference scores are only a guide. Some images may be ambiguous; if several similar reference images have different scores, use your own judgment.\n\n" +
+                "Tips: If reference images look similar but have different scores, check these key features: the optic cup/disc region, the macula, over- or under-exposure, and abnormal pathological features.");
         }
 
-        private void button8_Click(object sender, EventArgs e)//导出csv
+        private void button8_Click(object sender, EventArgs e)// Export csv
         {
             SaveFileDialog saveFile = new SaveFileDialog();
             saveFile.Filter = "csv file(*.csv)|*.csv";

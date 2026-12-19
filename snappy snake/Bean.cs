@@ -8,10 +8,10 @@ using Renci.SshNet;
 
 namespace snappy_snake
 {
-    //食物类
+    // Food class
     public class Bean
     {
-        //用于画食物的顶端坐标
+        // Top-left coordinate for drawing the food
         private Point _origin;
 
         public Point Origin
@@ -20,20 +20,20 @@ namespace snappy_snake
             set { _origin = value; }
         }
 
-        //显示食物
+        // Display the food
         public void ShowBean(Graphics g)
         {
-            //定义红色的画笔
+            // Define a red brush
             SolidBrush brush = new SolidBrush(Color.Red);
-            //画实心矩形表示食物
+            // Draw a filled rectangle to represent the food
             g.FillRectangle(brush, Origin.X, Origin.Y, 15, 15);
         }
 
         public void UnShowBean(Graphics g)
         {
-            //定义系统背景颜色的画笔
+            // Define a brush with the system background color
             SolidBrush brush = new SolidBrush(Color.Silver);
-            //画实心矩形颜色为系统背景颜色，相当于食物被吃掉了
+            // Draw a filled rectangle in the background color, i.e. the food has been eaten
             g.FillRectangle(brush, Origin.X, Origin.Y, 15, 15);
         }
     }

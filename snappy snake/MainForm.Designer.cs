@@ -3,14 +3,14 @@
     partial class MainForm
     {
         /// <summary>
-        /// 必需的设计器变量。
+        /// Required designer variable.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
         /// <summary>
-        /// 清理所有正在使用的资源。
+        /// Clean up any resources being used.
         /// </summary>
-        /// <param name="disposing">如果应释放托管资源，为 true；否则为 false。</param>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,11 +20,11 @@
             base.Dispose(disposing);
         }
 
-        #region Windows 窗体设计器生成的代码
+        #region Windows Form Designer generated code
 
         /// <summary>
-        /// 设计器支持所需的方法 - 不要修改
-        /// 使用代码编辑器修改此方法的内容。
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent()
         {
@@ -90,6 +90,8 @@
             this.sshinfo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.sshinfo.Multiline = true;
             this.sshinfo.Name = "sshinfo";
+            this.sshinfo.ReadOnly = true;
+            this.sshinfo.TabStop = false;
             this.sshinfo.Size = new System.Drawing.Size(853, 30);
             this.sshinfo.TabIndex = 4;
             // 
@@ -105,7 +107,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("微软雅黑", 24F, System.Drawing.FontStyle.Bold);
+            this.label2.Font = new System.Drawing.Font("Microsoft YaHei", 24F, System.Drawing.FontStyle.Bold);
             this.label2.Location = new System.Drawing.Point(907, 15);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
@@ -180,7 +182,7 @@
             // 
             // textBox2
             // 
-            this.textBox2.Font = new System.Drawing.Font("宋体", 16F);
+            this.textBox2.Font = new System.Drawing.Font("SimSun", 16F);
             this.textBox2.Location = new System.Drawing.Point(901, 559);
             this.textBox2.Margin = new System.Windows.Forms.Padding(4);
             this.textBox2.Name = "textBox2";
@@ -198,7 +200,7 @@
             // 
             // textBox3
             // 
-            this.textBox3.Font = new System.Drawing.Font("宋体", 12F);
+            this.textBox3.Font = new System.Drawing.Font("SimSun", 12F);
             this.textBox3.Location = new System.Drawing.Point(904, 249);
             this.textBox3.Margin = new System.Windows.Forms.Padding(4);
             this.textBox3.Name = "textBox3";
@@ -207,7 +209,7 @@
             // 
             // button6
             // 
-            this.button6.Font = new System.Drawing.Font("微软雅黑", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.button6.Font = new System.Drawing.Font("Microsoft YaHei", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.button6.Location = new System.Drawing.Point(895, 644);
             this.button6.Margin = new System.Windows.Forms.Padding(4);
             this.button6.Name = "button6";
@@ -287,7 +289,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("微软雅黑", 14F, System.Drawing.FontStyle.Bold);
+            this.label3.Font = new System.Drawing.Font("Microsoft YaHei", 14F, System.Drawing.FontStyle.Bold);
             this.label3.Location = new System.Drawing.Point(1591, 744);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
@@ -299,7 +301,7 @@
             // score_label
             // 
             this.score_label.AutoSize = true;
-            this.score_label.Font = new System.Drawing.Font("微软雅黑", 14F, System.Drawing.FontStyle.Bold);
+            this.score_label.Font = new System.Drawing.Font("Microsoft YaHei", 14F, System.Drawing.FontStyle.Bold);
             this.score_label.Location = new System.Drawing.Point(1928, 744);
             this.score_label.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.score_label.Name = "score_label";
@@ -310,7 +312,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("微软雅黑", 14F, System.Drawing.FontStyle.Bold);
+            this.label6.Font = new System.Drawing.Font("Microsoft YaHei", 14F, System.Drawing.FontStyle.Bold);
             this.label6.Location = new System.Drawing.Point(1591, 794);
             this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
@@ -321,7 +323,7 @@
             // comment_label
             // 
             this.comment_label.AutoSize = true;
-            this.comment_label.Font = new System.Drawing.Font("微软雅黑", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.comment_label.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.comment_label.Location = new System.Drawing.Point(1591, 826);
             this.comment_label.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.comment_label.Name = "comment_label";
@@ -343,7 +345,7 @@
             // read_score_label
             // 
             this.read_score_label.AutoSize = true;
-            this.read_score_label.Font = new System.Drawing.Font("微软雅黑", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.read_score_label.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.read_score_label.Location = new System.Drawing.Point(909, 394);
             this.read_score_label.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.read_score_label.Name = "read_score_label";
@@ -367,7 +369,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("宋体", 10F);
+            this.label5.Font = new System.Drawing.Font("SimSun", 10F);
             this.label5.Location = new System.Drawing.Point(985, 792);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(143, 17);
@@ -438,7 +440,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("宋体", 10F);
+            this.label7.Font = new System.Drawing.Font("SimSun", 10F);
             this.label7.Location = new System.Drawing.Point(2009, 440);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(25, 17);
@@ -448,7 +450,7 @@
             // sidelabel1
             // 
             this.sidelabel1.AutoSize = true;
-            this.sidelabel1.Font = new System.Drawing.Font("宋体", 10F);
+            this.sidelabel1.Font = new System.Drawing.Font("SimSun", 10F);
             this.sidelabel1.Location = new System.Drawing.Point(2228, 88);
             this.sidelabel1.Name = "sidelabel1";
             this.sidelabel1.Size = new System.Drawing.Size(25, 17);
@@ -458,7 +460,7 @@
             // sidelabel2
             // 
             this.sidelabel2.AutoSize = true;
-            this.sidelabel2.Font = new System.Drawing.Font("宋体", 10F);
+            this.sidelabel2.Font = new System.Drawing.Font("SimSun", 10F);
             this.sidelabel2.Location = new System.Drawing.Point(2228, 264);
             this.sidelabel2.Name = "sidelabel2";
             this.sidelabel2.Size = new System.Drawing.Size(25, 17);
@@ -468,7 +470,7 @@
             // sidelabel3
             // 
             this.sidelabel3.AutoSize = true;
-            this.sidelabel3.Font = new System.Drawing.Font("宋体", 10F);
+            this.sidelabel3.Font = new System.Drawing.Font("SimSun", 10F);
             this.sidelabel3.Location = new System.Drawing.Point(2228, 440);
             this.sidelabel3.Name = "sidelabel3";
             this.sidelabel3.Size = new System.Drawing.Size(25, 17);
@@ -478,7 +480,7 @@
             // sidelabel4
             // 
             this.sidelabel4.AutoSize = true;
-            this.sidelabel4.Font = new System.Drawing.Font("宋体", 10F);
+            this.sidelabel4.Font = new System.Drawing.Font("SimSun", 10F);
             this.sidelabel4.Location = new System.Drawing.Point(2228, 616);
             this.sidelabel4.Name = "sidelabel4";
             this.sidelabel4.Size = new System.Drawing.Size(25, 17);
@@ -488,7 +490,7 @@
             // sidelabel5
             // 
             this.sidelabel5.AutoSize = true;
-            this.sidelabel5.Font = new System.Drawing.Font("宋体", 10F);
+            this.sidelabel5.Font = new System.Drawing.Font("SimSun", 10F);
             this.sidelabel5.Location = new System.Drawing.Point(2228, 792);
             this.sidelabel5.Name = "sidelabel5";
             this.sidelabel5.Size = new System.Drawing.Size(25, 17);
@@ -513,12 +515,12 @@
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(262, 15);
             this.label8.TabIndex = 62;
-            this.label8.Text = "Your score (-1 for not scored)：";
+            this.label8.Text = "Your score (-1 for not scored):";
             // 
             // your_label
             // 
             this.your_label.AutoSize = true;
-            this.your_label.Font = new System.Drawing.Font("微软雅黑", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.your_label.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.your_label.Location = new System.Drawing.Point(911, 455);
             this.your_label.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.your_label.Name = "your_label";
